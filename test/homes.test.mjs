@@ -239,7 +239,9 @@ test("a no leads on to the next person, then to nobody, and the same time is not
     await net.own("emma", "/api/next", { askId });
   }
   assert.deepEqual(await lineOf(net), [["declined", [], true]]);
-  assert.equal((await round(net, "emma", THURSDAY)).decision.ok, false);
+  const { decision } = await round(net, "emma", THURSDAY);
+  assert.equal(decision.ok, false);
+  assert.match(decision.reason, /^You already asked Ryan and Jack and yourself about this time/);
   assert.equal((await round(net, "emma", { ...THURSDAY, start: "2027-01-08T15:00", end: "2027-01-08T17:00" })).decision.person, "Ryan");
 });
 

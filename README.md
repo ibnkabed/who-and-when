@@ -4,7 +4,7 @@
 
 ![Emma's page: Ryan can take Grandpa to the doctor](docs/answer.png)
 
-**[Try it: be Emma](https://who-and-when.abdullashammary.workers.dev/grandpa/emma/)**, with nothing to sign up for, or start at the [front page](https://who-and-when.abdullashammary.workers.dev/).
+**[Try it: be Emma](https://who-and-when.abdullashammary.workers.dev/grandpa/emma/)**, with nothing to sign up for, or start at the [front page](https://who-and-when.abdullashammary.workers.dev/), or [watch the film](https://youtu.be/S5xnWg1wqug) (1:35).
 
 Emma has taken Grandpa Joe to the doctor three times in a row. She doesn't want to ask again, and she doesn't want to nag. So her agent asks her brothers' agents. Ryan's haircut can move, so his agent answers "maybe". It is his turn, he says yes on his own page, and his haircut moves to the next day. Emma never learns that there was a haircut.
 

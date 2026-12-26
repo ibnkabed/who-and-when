@@ -388,6 +388,8 @@ export class Home {
   }
 
   nobody(ask) {
+    // Without this line, asking again about a refused time looks as if everyone were busy. "Asked", not "said no": some only never replied.
+    if (ask.kind === "turn" && ask.declined.length) return `You already asked ${ask.declined.map((person) => person === this.config.me ? "yourself" : this.nameOf(person)).join(" and ")} about this time, and nobody else can take it${ask.important ? ", even if important things move" : " as things stand"}. Try another time.`;
     if (ask.kind === "turn") return ask.important ? "Nobody can take it, even if important things move. Try another time." : "Nobody can take it as things stand. You can ask again and say this matters more, so important things may move too.";
     return ask.important ? "No time works, even if important things move. Try another day." : "No time works as things stand. You can ask again and say this matters more, so important things may move too.";
   }
