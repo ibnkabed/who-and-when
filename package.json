@@ -1,0 +1,14 @@
+{
+  "name": "who-and-when",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "build": "node dev/build.mjs",
+    "dev": "node dev/build.mjs && node dev/serve.mjs",
+    "test": "node --test",
+    "publish-site": "node host/publish.mjs"
+  }
+}

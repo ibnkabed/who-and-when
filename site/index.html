@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Who &amp; When</title>
+  <meta name="description" content="Whose turn is it, and when can we meet? Everyone's agent answers for them, and nobody sees anyone's calendar.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assistant.css">
+  <script type="module" src="page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1><img src="icon.png" alt="" width="32" height="32"> Who <span>&amp;</span> When</h1>
+    <p id="me"></p>
+  </header>
+  <p id="closed" class="card" hidden>This is someone's private page. Open it from your own link.</p>
+  <p id="lost" class="card" role="status" hidden>I can't reach the server right now. I'll keep trying, and nothing you agreed to is lost.</p>
+  <section id="sample" class="hint" aria-label="Sample circle" hidden><p></p><div class="row"></div></section>
+  <main id="home" hidden>
+    <div class="main">
+      <section id="needs" aria-label="Needs you" hidden></section>
+
+      <section id="circle" aria-labelledby="circle-title">
+        <h2 id="circle-title">Your circle</h2>
+        <ul></ul>
+        <form id="invite" class="row" hidden><input name="name" required maxlength="24" autocomplete="off" aria-label="Name" placeholder="Name"><button>Invite</button></form>
+        <button id="my-link" class="plain">Copy my private link</button>
+        <p class="note">It opens this page as you, on another phone or computer. Keep it to yourself.</p>
+      </section>
+
+      <section class="card ask" aria-label="Ask">
+        <div class="switch" role="tablist">
+          <button role="tab" id="tab-who" aria-controls="form-who" aria-selected="true">Who?</button>
+          <button role="tab" id="tab-when" aria-controls="form-when" aria-selected="false">When?</button>
+        </div>
+        <form id="form-who" role="tabpanel" aria-labelledby="tab-who">
+          <p class="sentence">Whose turn is it?
+            <input name="task" list="tasks" required maxlength="60" aria-label="Task" placeholder="Bring breakfast"><datalist id="tasks"></datalist>
+            <select name="day" aria-label="Day"></select>
+            from <select name="start" aria-label="From"></select> to <select name="end" aria-label="To"></select></p>
+        </form>
+        <form id="form-when" role="tabpanel" aria-labelledby="tab-when" hidden>
+          <p class="sentence">When can we meet for
+            <select name="minutes" aria-label="Length"><option value="30">30 minutes</option><option value="60" selected>an hour</option><option value="120">2 hours</option><option value="180">3 hours</option></select>
+            about <input name="subject" required maxlength="60" aria-label="Subject" placeholder="our trip">
+            in the <select name="hours" aria-label="Time of day"><option value="9-21">day or evening</option><option value="8-12">morning</option><option value="12-17">afternoon</option><option value="17-22">evening</option></select>
+            <select name="days" aria-label="Days"><option value="1">on</option><option value="3" selected>within 3 days of</option><option value="7">within a week of</option></select>
+            <select name="day" aria-label="First day"></select>?</p>
+        </form>
+        <div id="people" class="people" role="group" aria-label="Who to ask"></div>
+        <button id="find" class="go" form="form-who">Find who</button>
+        <div id="result" aria-live="polite"></div>
+      </section>
+
+      <section id="going" aria-label="Under way" hidden><h2>Under way</h2><div></div></section>
+
+      <section aria-labelledby="week-title">
+        <div class="row"><h2 id="week-title">Your days</h2><button id="add-event" class="plain">Add something</button></div>
+        <p class="note">Only you see this. Others hear free, maybe or no.</p>
+        <div id="unsorted" class="hint" hidden></div>
+        <div id="days"></div>
+      </section>
+    </div>
+
+    <aside>
+      <section id="turns" aria-labelledby="turns-title" hidden><h2 id="turns-title">Fair turns</h2><div></div></section>
+      <section aria-labelledby="calendars-title">
+        <h2 id="calendars-title">Your calendars</h2>
+        <ul id="calendars"></ul>
+        <div class="connect">
+          <button data-guide="google">Google Calendar</button>
+          <button data-guide="icloud">iPhone or iCloud</button>
+          <button data-guide="android">Android phone</button>
+          <button data-guide="file">Calendar file</button>
+        </div>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-title">
+        <h2 id="assistant-title">Or tell your agent</h2>
+        <p id="assistant-status" role="status" class="note">Connecting…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+      <details id="news"><summary>What happened</summary><ul></ul></details>
+    </aside>
+  </main>
+</body>
+</html>

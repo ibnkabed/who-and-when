@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ee">
+  <meta name="referrer" content="no-referrer">
+  <link rel="agent-manifest" href="/grandpa/emma/agent-manifest.json">
+  <title>Who &amp; When: whose turn is it, and when can we meet?</title>
+  <meta name="description" content="Whose turn is it, and when can we meet? Everyone's agent answers for them, and nobody sees anyone's calendar.">
+  <meta property="og:title" content="Who &amp; When">
+  <meta property="og:description" content="Whose turn is it, and when can we meet? Nobody sees anyone's calendar.">
+  <meta property="og:image" content="{{base}}/pictures/grandpa.jpg">
+  <link rel="icon" href="/icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/start.js"></script>
+</head>
+<body>
+  <main class="begin">
+    <h1><img src="/icon.png" alt="" width="32" height="32"> Who <span>&amp;</span> When</h1>
+    <section id="stories" hidden>
+      <div class="hero">
+        <div>
+          <p class="lead">Whose turn is it?<br>When can we all meet?</p>
+          <p>Emma has taken Grandpa to the doctor three times in a row. Her agent asks her brothers' agents whose turn it is now. Each one answers from its own calendar, and nobody sees anyone else's.</p>
+          <a class="button go" href="/grandpa/emma/#new">Be Emma</a>
+          <p class="note">Invented people, nothing to sign up for.</p>
+        </div>
+        <img src="/pictures/grandpa.jpg" alt="Grandpa Joe waits with his hat on his knees. Emma looks tired, and her brother raises his hand." width="1344" height="768">
+      </div>
+      <h2>More circles to step into</h2>
+      <div class="stories">
+        <a class="story" href="/breakfast/olivia/#new"><img src="/pictures/breakfast.jpg" alt="" width="640" height="480" loading="lazy"><b>Breakfast at work</b><small>It was Olivia's turn, and she woke up ill</small></a>
+        <a class="story" href="/dinner/chloe/#new"><img src="/pictures/dinner.jpg" alt="" width="640" height="480" loading="lazy"><b>Dinner at the house</b><small>Four housemates, one kitchen</small></a>
+        <a class="story" href="/friends/sophie/#new"><img src="/pictures/friends.jpg" alt="" width="640" height="480" loading="lazy"><b>Two busy people</b><small>No free hour together, until something can move</small></a>
+        <a class="story" href="/team/mia/#new"><img src="/pictures/team.jpg" alt="" width="640" height="480" loading="lazy"><b>A team of four</b><small>One hour that suits them all</small></a>
+      </div>
+    </section>
+    <section id="create" hidden>
+      <h2>Start a circle of your own</h2>
+      <form class="card fields">
+        <label>Your name<input name="name" required maxlength="24" autocomplete="given-name"></label>
+        <label>Name of the circle<input name="circle" required maxlength="40" autocomplete="off" placeholder="Grandpa's team"></label>
+        <fieldset class="names"><legend>Who is in it?</legend></fieldset>
+        <p class="note">Up to five people, with you. Each gets a link and a private page of their own.</p>
+        <p class="wrong" role="alert"></p>
+        <button class="go">Create our circle</button>
+      </form>
+    </section>
+    <section id="join" hidden>
+      <form class="card fields">
+        <h2></h2>
+        <p class="with"></p>
+        <label>Your name<input name="name" required maxlength="24" autocomplete="given-name"></label>
+        <p class="note">You get a private page. The others hear only free, maybe or no, and nothing on your calendar moves without your yes.</p>
+        <p class="wrong" role="alert"></p>
+        <button class="go">Join</button>
+      </form>
+    </section>
+    <p id="closed" class="card" hidden></p>
+    <footer class="note">Who &amp; When {{version}}</footer>
+  </main>
+</body>
+</html>
