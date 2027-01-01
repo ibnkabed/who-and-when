@@ -1,0 +1,13 @@
+/* Only what the fair turn page adds to style.css. */
+.fair { max-width: 720px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.intro { display: grid; gap: 8px; }
+.intro .big { font-size: clamp(28px, 5vw, 38px); }
+#people-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+#people-list li > input { flex: 1 1 130px; min-width: 0; min-height: 44px; border: 1px solid #a89a84; border-radius: 10px; padding: 8px 12px; background: #fff; font-weight: 600; }
+.stepper { display: flex; align-items: center; gap: 6px; } .stepper button { width: 44px; padding: 0; font-size: 20px; } .stepper output { min-width: 28px; text-align: center; font-weight: 700; }
+.tick { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; } .tick input { width: 20px; height: 20px; accent-color: var(--deep); }
+.fair .card > .row { margin-top: 12px; }
+#answer { display: grid; gap: 6px; border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+.fair details p { margin-top: 10px; } .fair summary { cursor: pointer; font-weight: 600; min-height: 28px; } .fair code { overflow-wrap: anywhere; }
+.top a { color: inherit; }
+#people-list .remove { margin-left: auto; min-width: 44px; font-size: 22px; text-decoration: none; }

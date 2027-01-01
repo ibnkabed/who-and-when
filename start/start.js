@@ -38,5 +38,7 @@ if (location.pathname === "/join") {
   handle($("#create form"), (data) => post("create", { name: data.get("name"), circle: data.get("circle"), people: data.getAll("person"), timeZone }));
   $("#create").hidden = false;
   $("#stories").hidden = false;
+  // The section was hidden while the browser looked for it.
+  if (location.hash === "#create") $("#create").scrollIntoView();
 }
 window.addEventListener("hashchange", () => location.reload());

@@ -26,6 +26,10 @@ Each person has their own page with their own private server. Another person's a
 
 Each story has an address anyone can open, with no sign-up and no AI key: `/grandpa/emma/`, `/breakfast/olivia/`, `/dinner/chloe/`, `/friends/sophie/` and `/team/mia/`. A bar at the top leads to everyone's page, so you can ask as Emma and answer as Ryan. Every visitor gets a circle of their own that nobody else sees. The days follow today's date, and a visit ends after two days (`core/stories.js`).
 
+## With your own people
+
+[The fair turn page](https://who-and-when.abdullashammary.workers.dev/fair/) asks for names and how often each has gone, and answers at once: one person, the reason and the next five turns. It uses the same rule as a circle (`whoseTurn` in `core/rules.js`), runs in the browser and stores nothing.
+
 ## On the Open Agentic Web
 
 Every page is an agentic site of its own. It publishes `agent-manifest.json`, `links.json` and two networks: the owner's agent, and the one other people's agents may call. The second has one tool and nothing private in reach.
@@ -33,6 +37,8 @@ Every page is an agentic site of its own. It publishes `agent-manifest.json`, `l
 - One person's agent calls another's across sites, after the visitor agrees on a card.
 - The question and the answer travel as `sly_data`, signed and out of the model's sight. No event title ever reaches a model.
 - Sending a request is marked irreversible, and the page asks first.
+- **Any site may ask whose turn it is.** `https://who-and-when.abdullashammary.workers.dev/fair/fair_turn` is a network of its own with one shared read, `whose_turn`. It takes names or initials and counts, and sees no calendar (`fair/`, `core/fair-files.js`).
+- **It asks another team's site.** When a turn is about food, a person's agent can ask [Everyone Eats](https://everyone-eats-table.netlify.app/) whether a dish suits someone. The visitor agrees on a card first, and the request is told to carry no name.
 - The visitor's AI key stays in their browser and goes only to the model router.
 
 ## When something goes wrong

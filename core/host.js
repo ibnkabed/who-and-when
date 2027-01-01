@@ -21,6 +21,7 @@ import { toCircle } from "./calendars.js";
 import { DAY, toLocal } from "./rules.js";
 import { STORIES } from "./stories.js";
 import { personFiles, publicFile } from "./person-files.js";
+import { fairFiles } from "./fair-files.js";
 
 const MAX_BODY = 4_000;
 const SAMPLE_DAYS = 2;
@@ -83,9 +84,11 @@ export class Host {
       const [, story, who, rest] = /^\/([a-z]+)\/([a-z]+)(\/.*)?$/.exec(pathname) || [];
       const cast = this.cast(story);
       if (cast?.some((member) => member.id === who)) return await this.scene(story, cast, who, rest, request);
+      if (pathname === "/fair") return Response.redirect(`${this.config.base}/fair/`, 302);
+      if (pathname.startsWith("/fair/")) return await this.fair(pathname.slice(6) || "index.html");
       if (pathname.startsWith("/start/")) return await this.start(pathname, request);
       if (pathname === "/" || pathname === "/join") return await this.front();
-      const file = { "/start.js": "start/start.js", "/style.css": "site/style.css", "/icon.png": "site/icon.png" }[pathname] || (/^\/pictures\/[a-z]+\.jpg$/.test(pathname) && `start${pathname}`);
+      const file = { "/start.js": "start/start.js", "/style.css": "site/style.css", "/icon.png": "site/icon.png", "/core/rules.js": "core/rules.js" }[pathname] || (/^\/pictures\/[a-z]+\.jpg$/.test(pathname) && `start${pathname}`);
       return (file && await this.config.asset(file)) || new Response("Not found", { status: 404 });
     } catch (error) {
       const known = error instanceof Refusal;
@@ -132,6 +135,14 @@ export class Host {
     const made = personFiles({ ...person, llm: this.config.llm })[path.slice(1)];
     if (made !== undefined) return publicFile(path.slice(1), made);
     return (await this.config.asset(`site${path.endsWith("/") ? `${path}index.html` : path}`)) || new Response("Not found", { status: 404 });
+  }
+
+  /** The fair turn site: its own page and agent files, and the rest from site/. */
+  async fair(name) {
+    const made = fairFiles({ llm: this.config.llm })[name];
+    if (made !== undefined) return publicFile(name, made);
+    const shared = /^(runtime\/|bridge\/action-bridge\.html$|style\.css$|assistant\.css$|icon\.png$)/.test(name);
+    return (await this.config.asset(`${shared ? "site" : "fair"}/${name}`)) || new Response("Not found", { status: 404 });
   }
 
   async start(pathname, request) {

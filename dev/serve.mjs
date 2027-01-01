@@ -26,7 +26,7 @@ async function read(request) {
 async function file(root, name) {
   const full = path.resolve(root, name);
   if (!full.startsWith(root + path.sep)) return null;
-  try { return publicFile(name.replace(/^site\//, ""), await readFile(full)); } catch { return null; }
+  try { return publicFile(name.replace(/^(site|fair)\//, ""), await readFile(full)); } catch { return null; }
 }
 const page = async (root, pathname) => (await file(root, pathname.endsWith("/") ? `${pathname.slice(1)}index.html` : pathname.slice(1))) || new Response("Not found", { status: 404 });
 

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ee">
+  <title>Whose turn is it? Who &amp; When</title>
+  <meta name="description" content="Type your own people and how often each has done it, and see whose turn it is. Nothing to sign up for, and nothing is stored.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assistant.css">
+  <link rel="stylesheet" href="fair.css">
+  <script type="module" src="page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1><img src="icon.png" alt="" width="32" height="32"> Who <span>&amp;</span> When</h1>
+    <a href="/">Home</a>
+  </header>
+  <main class="fair">
+    <section class="intro">
+      <h2 class="big">Whose turn is it, with your own people?</h2>
+      <p>Change the names to yours, and count how often each has done it: the dishes, the school run, the visit to Dad.</p>
+      <p class="note">This is Emma's family, as an example. What you type stays on this page.</p>
+    </section>
+    <section class="card" aria-label="Your people">
+      <ul id="people-list"></ul>
+      <div class="row"><button type="button" id="add">Add a person</button><button type="button" id="clear" class="plain">Start empty</button></div>
+      <div id="answer" role="status"></div>
+    </section>
+    <p><a class="button go" href="/#create">Let everyone's calendar answer too</a></p>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-title">
+      <h2 id="assistant-title">Or ask in your own words</h2>
+      <p id="assistant-status" role="status" class="note">Connecting…</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+    <details class="card">
+      <summary>Call it from your own agentic site</summary>
+      <p>Put this address in your agent's <code>tools</code>, and this origin in <code>allowed_peers</code>. Any site may call it.</p>
+      <p><code id="address"></code></p>
+      <p class="note">It takes names or initials and how many turns each has had. It returns one person, the reason and the next five turns. Plain rules decide, and nothing is stored.</p>
+    </details>
+  </main>
+</body>
+</html>

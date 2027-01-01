@@ -17,7 +17,7 @@ const settings = (env, base) => ({
   send: async () => { throw new Error("Everyone in a circle lives on this site."); },
   asset: async (name) => {
     const file = await env.ASSETS.fetch(`https://assets/${name}`);
-    return file.ok ? publicFile(name.replace(/^site\//, ""), file.body) : null;
+    return file.ok ? publicFile(name.replace(/^(site|fair)\//, ""), file.body) : null;
   },
 });
 
